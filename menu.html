@@ -58,8 +58,9 @@ var list=document.getElementById('toplist'),
     panel=document.getElementById('toppanel');
 if(list.children.length>0){empty.style.display='none'}
 var home=document.getElementById('homeback');
-document.getElementById('topbtn').onclick=function(){chooser.hidden=true;panel.hidden=false;home.hidden=true;window.scrollTo(0,0)};
+document.getElementById('topbtn').onclick=function(){window.location.href='top.html'};
 document.getElementById('topback').onclick=function(e){e.preventDefault();panel.hidden=true;chooser.hidden=false;home.hidden=false};
 </script>
 </body>
 </html>
+
