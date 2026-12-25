@@ -269,7 +269,7 @@ function sync(){
 document.getElementById("ord").onclick = function(){
   var s = sync();
   if(s.cnt === 0) return;
-  var lines = ["طلب من الإمبراطور:"];
+  var lines = ["Order from Emperor Coffee:"];
   document.querySelectorAll(".card").forEach(function(c){
     var q = parseInt(c.querySelector(".n").value,10)||0;
     if(q > 0){
