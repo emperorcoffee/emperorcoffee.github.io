@@ -44,6 +44,9 @@ box-shadow:0 6px 18px rgba(0,0,0,.28);margin-left:14px;margin-right:14px}
 @media(min-width:640px){.pay{margin-left:auto;margin-right:auto}}
 .pay h2{margin:0 0 8px;font-size:16px;color:#14532d}
 .pay p{margin:0 0 10px;font-size:13px;line-height:1.6;color:#5a4632}
+.paybtn{display:block;text-align:center;text-decoration:none;background:#14532d;color:#fff;
+font-size:15px;font-weight:800;border-radius:11px;padding:14px;margin-bottom:10px}
+.paybtn:active{transform:scale(.99)}
 .ipa{font-size:20px;font-weight:800;letter-spacing:.06em;color:#14532d;direction:ltr;
 text-align:center;background:#fff;border:1.5px dashed #c9b48d;border-radius:11px;padding:11px;margin-bottom:10px}
 .copy{width:100%;border:0;border-radius:11px;padding:12px;font-size:14px;font-weight:800;
@@ -206,10 +209,11 @@ background:#f0a92b;color:#2a1a0e;cursor:pointer;white-space:nowrap}
 
 <footer class="pay">
   <h2>الدفع</h2>
-  <p>بعد ما تبعت الأوردر على واتساب، حوّل المبلغ انستباي على الرقم:</p>
-  <div class="ipa" id="ipa">01280997189</div>
-  <button class="copy" id="copy">نسخ الرقم</button>
-  <p class="hint">وابعت صورة التحويل على نفس الرقم. الطلب مايتأكدش غير لما التحويل يوصل.</p>
+  <p>بعد ما تبعت الأوردر على واتساب، حوّل المبلغ على إنستاباي:</p>
+  <a class="paybtn" id="paybtn" href="https://ipn.eg/S/poula.emad/instapay/4V8OGq" target="_blank" rel="noopener">ادفع على إنستاباي</a>
+  <div class="ipa" id="ipa">poula.emad@instapay</div>
+  <button class="copy" id="copy">نسخ العنوان</button>
+  <p class="hint">بعد ما تحوّل، زر الأوردر تحت الصفحة هيفتح. ابعت صورة التحويل على واتساب كمان.</p>
 </footer>
 
 <div class="bar">
@@ -218,8 +222,10 @@ background:#f0a92b;color:#2a1a0e;cursor:pointer;white-space:nowrap}
 </div>
 
 <script>
-var WA = "201280997189";
-var IPA = "01280997189";
+var WA = "201285070222";
+var IPA = "poula.emad@instapay";
+var IPALINK = "https://ipn.eg/S/poula.emad/instapay/4V8OGq";
+var PAID = false;
 
 document.querySelectorAll(".card").forEach(function(c){
   var n = c.querySelector(".n");
@@ -249,7 +255,10 @@ function sync(){
   });
   document.getElementById("cnt").textContent = cnt;
   document.getElementById("sum").textContent = sum;
-  document.getElementById("ord").disabled = (cnt === 0);
+  var btn = document.getElementById("ord");
+  var ok = (cnt > 0 && PAID);
+  btn.disabled = !ok;
+  btn.textContent = ok ? "أطلب على واتساب" : (PAID ? "اختار مشروب" : "ادفع الأول");
   return {cnt:cnt, sum:sum};
 }
 
@@ -276,19 +285,27 @@ document.getElementById("ord").onclick = function(){
   window.open(url, "_blank");
 };
 
+document.getElementById("paybtn").onclick = function(){
+  PAID = true;
+  var b = document.getElementById("paybtn");
+  b.textContent = "تم ✓ اطلع على واتساب وابعت الأوردر";
+  sync();
+};
+
 document.getElementById("copy").onclick = function(){
   var b = this;
   navigator.clipboard.writeText(IPA).then(function(){
     b.textContent = "تم النسخ ✓";
-    setTimeout(function(){ b.textContent = "نسخ الرقم"; }, 1600);
+    setTimeout(function(){ b.textContent = "نسخ العنوان"; }, 1600);
   }).catch(function(){
     var t = document.createElement("textarea");
     t.value = IPA; document.body.appendChild(t); t.select();
     document.execCommand("copy"); document.body.removeChild(t);
     b.textContent = "تم النسخ ✓";
-    setTimeout(function(){ b.textContent = "نسخ الرقم"; }, 1600);
+    setTimeout(function(){ b.textContent = "نسخ العنوان"; }, 1600);
   });
 };
+sync();
 </script>
 </body>
 </html>
